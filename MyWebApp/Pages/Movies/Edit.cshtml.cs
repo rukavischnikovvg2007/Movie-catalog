@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -27,6 +28,8 @@ public class EditModel : PageModel
         var movie = await _db.Movies.FindAsync(id);
         if (movie == null) return NotFound();
 
+        if (!CanEdit(movie)) return Forbid();
+
         Movie = movie;
         await LoadListsAsync();
         return Page();
@@ -40,9 +43,22 @@ public class EditModel : PageModel
             return Page();
         }
 
+        var existing = await _db.Movies.AsNoTracking().FirstOrDefaultAsync(m => m.Id == Movie.Id);
+        if (existing == null) return NotFound();
+        if (!CanEdit(existing)) return Forbid();
+
+        Movie.OwnerId = existing.OwnerId;
+
         _db.Attach(Movie).State = EntityState.Modified;
         await _db.SaveChangesAsync();
         return RedirectToPage("Index");
+    }
+
+    private bool CanEdit(Movie movie)
+    {
+        if (User.IsInRole("Admin")) return true;
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return movie.OwnerId == userId;
     }
 
     private async Task LoadListsAsync()

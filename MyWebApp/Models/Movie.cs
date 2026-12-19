@@ -27,4 +27,7 @@ public class Movie
 
     public int? ActorId { get; set; }
     public Actor? Actor { get; set; }
+
+    // Владелец фильма (ID пользователя из AspNetUsers)
+    public string? OwnerId { get; set; }
 }

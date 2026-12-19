@@ -293,6 +293,9 @@ namespace MyWebApp.Migrations
                     b.Property<int?>("GenreId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("OwnerId")
+                        .HasColumnType("text");
+
                     b.Property<double>("Rating")
                         .HasColumnType("double precision");
 

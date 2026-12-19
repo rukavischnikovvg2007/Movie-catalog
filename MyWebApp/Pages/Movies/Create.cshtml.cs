@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MyWebApp.Data;
 using MyWebApp.Models;
+using System.Security.Claims;
 
 namespace MyWebApp.Pages.Movies;
 
@@ -35,6 +36,7 @@ public class CreateModel : PageModel
             return Page();
         }
 
+        Movie.OwnerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         _db.Movies.Add(Movie);
         await _db.SaveChangesAsync();
         return RedirectToPage("Index");

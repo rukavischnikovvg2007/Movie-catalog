@@ -23,13 +23,20 @@ public class IndexModel : PageModel
     [BindProperty] public string NewStudio { get; set; } = string.Empty;
     [BindProperty] public string NewActor { get; set; } = string.Empty;
 
+    [TempData]
+    public string? Message { get; set; }
+
     public async Task OnGetAsync() => await LoadAsync();
 
     public async Task<IActionResult> OnPostAddGenreAsync()
     {
-        if (!string.IsNullOrWhiteSpace(NewGenre))
+        var name = NewGenre?.Trim();
+        if (!string.IsNullOrWhiteSpace(name))
         {
-            _db.Genres.Add(new Genre { Name = NewGenre.Trim() });
+            var exists = await _db.Genres.AnyAsync(g => g.Name.ToLower() == name.ToLower());
+            if (exists) { Message = "Такой жанр уже есть."; return RedirectToPage(); }
+
+            _db.Genres.Add(new Genre { Name = name });
             await _db.SaveChangesAsync();
         }
         return RedirectToPage();
@@ -37,9 +44,13 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostAddDirectorAsync()
     {
-        if (!string.IsNullOrWhiteSpace(NewDirector))
+        var name = NewDirector?.Trim();
+        if (!string.IsNullOrWhiteSpace(name))
         {
-            _db.Directors.Add(new Director { Name = NewDirector.Trim() });
+            var exists = await _db.Directors.AnyAsync(d => d.Name.ToLower() == name.ToLower());
+            if (exists) { Message = "Такой режиссёр уже есть."; return RedirectToPage(); }
+
+            _db.Directors.Add(new Director { Name = name });
             await _db.SaveChangesAsync();
         }
         return RedirectToPage();
@@ -47,9 +58,13 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostAddStudioAsync()
     {
-        if (!string.IsNullOrWhiteSpace(NewStudio))
+        var name = NewStudio?.Trim();
+        if (!string.IsNullOrWhiteSpace(name))
         {
-            _db.Studios.Add(new Studio { Name = NewStudio.Trim() });
+            var exists = await _db.Studios.AnyAsync(s => s.Name.ToLower() == name.ToLower());
+            if (exists) { Message = "Такая студия уже есть."; return RedirectToPage(); }
+
+            _db.Studios.Add(new Studio { Name = name });
             await _db.SaveChangesAsync();
         }
         return RedirectToPage();
@@ -57,9 +72,13 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostAddActorAsync()
     {
-        if (!string.IsNullOrWhiteSpace(NewActor))
+        var name = NewActor?.Trim();
+        if (!string.IsNullOrWhiteSpace(name))
         {
-            _db.Actors.Add(new Actor { Name = NewActor.Trim() });
+            var exists = await _db.Actors.AnyAsync(a => a.Name.ToLower() == name.ToLower());
+            if (exists) { Message = "Такой актёр уже есть."; return RedirectToPage(); }
+
+            _db.Actors.Add(new Actor { Name = name });
             await _db.SaveChangesAsync();
         }
         return RedirectToPage();
@@ -67,6 +86,9 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostDeleteGenreAsync(int id)
     {
+        var used = await _db.Movies.AnyAsync(m => m.GenreId == id);
+        if (used) { Message = "Нельзя удалить жанр: он используется в фильмах."; return RedirectToPage(); }
+
         var g = await _db.Genres.FindAsync(id);
         if (g != null) { _db.Genres.Remove(g); await _db.SaveChangesAsync(); }
         return RedirectToPage();
@@ -74,6 +96,9 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostDeleteDirectorAsync(int id)
     {
+        var used = await _db.Movies.AnyAsync(m => m.DirectorId == id);
+        if (used) { Message = "Нельзя удалить режиссёра: он используется в фильмах."; return RedirectToPage(); }
+
         var d = await _db.Directors.FindAsync(id);
         if (d != null) { _db.Directors.Remove(d); await _db.SaveChangesAsync(); }
         return RedirectToPage();
@@ -81,6 +106,9 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostDeleteStudioAsync(int id)
     {
+        var used = await _db.Movies.AnyAsync(m => m.StudioId == id);
+        if (used) { Message = "Нельзя удалить студию: она используется в фильмах."; return RedirectToPage(); }
+
         var s = await _db.Studios.FindAsync(id);
         if (s != null) { _db.Studios.Remove(s); await _db.SaveChangesAsync(); }
         return RedirectToPage();
@@ -88,6 +116,9 @@ public class IndexModel : PageModel
 
     public async Task<IActionResult> OnPostDeleteActorAsync(int id)
     {
+        var used = await _db.Movies.AnyAsync(m => m.ActorId == id);
+        if (used) { Message = "Нельзя удалить актёра: он используется в фильмах."; return RedirectToPage(); }
+
         var a = await _db.Actors.FindAsync(id);
         if (a != null) { _db.Actors.Remove(a); await _db.SaveChangesAsync(); }
         return RedirectToPage();

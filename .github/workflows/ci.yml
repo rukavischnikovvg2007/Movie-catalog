@@ -43,3 +43,9 @@ jobs:
         run: dotnet test MyWebApp.Tests/MyWebApp.Tests.csproj --no-build --configuration Release
         env:
           ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=mywebapp_test;Username=postgres;Password=postgres"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mywebapp-build
+          path: MyWebApp/bin/Release/net9.0/
