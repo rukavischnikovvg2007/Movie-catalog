@@ -13,27 +13,68 @@
         }
     </div>
 
-    <form method="get" class="row g-2 mb-4 p-3 rounded-4" style="background:#f4f1ee;">
-        <div class="col-md-4">
-            <input class="form-control" placeholder="Поиск по названию" asp-for="Search" />
+    <form method="get" class="p-3 mb-4 rounded-4" style="background:#1b1f24;">
+        <div class="row g-2 mb-2">
+            <div class="col-md-4">
+                <input class="form-control" placeholder="Поиск по названию" asp-for="Search" />
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" asp-for="GenreId">
+                    <option value="">Все жанры</option>
+                    @foreach (var g in Model.Genres)
+                    {
+                        <option value="@g.Id">@g.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" asp-for="DirectorId">
+                    <option value="">Все режиссёры</option>
+                    @foreach (var d in Model.Directors)
+                    {
+                        <option value="@d.Id">@d.Name</option>
+                    }
+                </select>
+            </div>
         </div>
-        <div class="col-md-3">
-            <select class="form-select" asp-for="GenreId">
-                <option value="">Все жанры</option>
-                @foreach (var g in Model.Genres)
-                {
-                    <option value="@g.Id">@g.Name</option>
-                }
-            </select>
+
+        <div class="row g-2 mb-2">
+            <div class="col-md-4">
+                <select class="form-select" asp-for="StudioId">
+                    <option value="">Все студии</option>
+                    @foreach (var s in Model.Studios)
+                    {
+                        <option value="@s.Id">@s.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" asp-for="ActorId">
+                    <option value="">Все актёры</option>
+                    @foreach (var a in Model.Actors)
+                    {
+                        <option value="@a.Id">@a.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <input class="form-control" placeholder="Год от" asp-for="YearFrom" />
+            </div>
+            <div class="col-md-2">
+                <input class="form-control" placeholder="Год до" asp-for="YearTo" />
+            </div>
         </div>
-        <div class="col-md-2">
-            <input class="form-control" placeholder="Год от" asp-for="YearFrom" />
-        </div>
-        <div class="col-md-2">
-            <input class="form-control" placeholder="Год до" asp-for="YearTo" />
-        </div>
-        <div class="col-md-1">
-            <button class="btn btn-primary w-100" type="submit">Найти</button>
+
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input class="form-control" placeholder="Рейтинг от" asp-for="RatingFrom" step="0.1" />
+            </div>
+            <div class="col-md-4">
+                <input class="form-control" placeholder="Рейтинг до" asp-for="RatingTo" step="0.1" />
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-primary w-100" type="submit">Найти</button>
+            </div>
         </div>
     </form>
 
