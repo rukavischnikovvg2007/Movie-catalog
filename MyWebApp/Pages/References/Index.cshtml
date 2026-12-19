@@ -1,0 +1,107 @@
+@page
+@model MyWebApp.Pages.References.IndexModel
+@{
+    ViewData["Title"] = "Справочники";
+}
+
+<div class="container mt-4">
+    <h1 class="h3 mb-4">Справочники</h1>
+
+    <div class="row g-4">
+        <!-- Жанры -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title">Жанры</h5>
+                    <form method="post" asp-page-handler="AddGenre" class="d-flex gap-2 mb-3">
+                        <input class="form-control" asp-for="NewGenre" placeholder="Новый жанр" />
+                        <button class="btn btn-primary" type="submit">Добавить</button>
+                    </form>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var g in Model.Genres)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @g.Name
+                                <form method="post" asp-page-handler="DeleteGenre" asp-route-id="@g.Id">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">×</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Режиссёры -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title">Режиссёры</h5>
+                    <form method="post" asp-page-handler="AddDirector" class="d-flex gap-2 mb-3">
+                        <input class="form-control" asp-for="NewDirector" placeholder="Новый режиссёр" />
+                        <button class="btn btn-primary" type="submit">Добавить</button>
+                    </form>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var d in Model.Directors)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @d.Name
+                                <form method="post" asp-page-handler="DeleteDirector" asp-route-id="@d.Id">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">×</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Студии -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title">Студии</h5>
+                    <form method="post" asp-page-handler="AddStudio" class="d-flex gap-2 mb-3">
+                        <input class="form-control" asp-for="NewStudio" placeholder="Новая студия" />
+                        <button class="btn btn-primary" type="submit">Добавить</button>
+                    </form>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var s in Model.Studios)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @s.Name
+                                <form method="post" asp-page-handler="DeleteStudio" asp-route-id="@s.Id">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">×</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Актёры -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body">
+                    <h5 class="card-title">Актёры</h5>
+                    <form method="post" asp-page-handler="AddActor" class="d-flex gap-2 mb-3">
+                        <input class="form-control" asp-for="NewActor" placeholder="Новый актёр" />
+                        <button class="btn btn-primary" type="submit">Добавить</button>
+                    </form>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var a in Model.Actors)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @a.Name
+                                <form method="post" asp-page-handler="DeleteActor" asp-route-id="@a.Id">
+                                    <button class="btn btn-sm btn-outline-danger" type="submit">×</button>
+                                </form>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

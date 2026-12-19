@@ -1,0 +1,97 @@
+@page
+@model MyWebApp.Pages.Movies.IndexModel
+@{
+    ViewData["Title"] = "Каталог фильмов";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Каталог фильмов</h1>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary" asp-page="Create">+ Добавить фильм</a>
+        }
+    </div>
+
+    <form method="get" class="row g-2 mb-4 p-3 rounded-4" style="background:#f4f1ee;">
+        <div class="col-md-4">
+            <input class="form-control" placeholder="Поиск по названию" asp-for="Search" />
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" asp-for="GenreId">
+                <option value="">Все жанры</option>
+                @foreach (var g in Model.Genres)
+                {
+                    <option value="@g.Id">@g.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" placeholder="Год от" asp-for="YearFrom" />
+        </div>
+        <div class="col-md-2">
+            <input class="form-control" placeholder="Год до" asp-for="YearTo" />
+        </div>
+        <div class="col-md-1">
+            <button class="btn btn-primary w-100" type="submit">Найти</button>
+        </div>
+    </form>
+
+    @if (Model.Movies.Count == 0)
+    {
+        <div class="alert alert-light border rounded-4 text-center py-5">
+            Фильмов пока нет.
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="Create">Добавьте первый</a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            @foreach (var m in Model.Movies)
+            {
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm rounded-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">@m.Title</h5>
+                            <div class="text-muted small mb-2">
+                                @m.Year • ⭐ @m.Rating.ToString("0.0")
+                            </div>
+                            <p class="card-text small mb-0">
+                                @if (m.Genre != null)
+                                {
+                                    <span>Жанр: @m.Genre.Name</span>
+                                    <br />
+                                }
+                                @if (m.Director != null)
+                                {
+                                    <span>Режиссёр: @m.Director.Name</span>
+                                    <br />
+                                }
+                                @if (m.Studio != null)
+                                {
+                                    <span>Студия: @m.Studio.Name</span>
+                                    <br />
+                                }
+                                @if (m.Actor != null)
+                                {
+                                    <span>Актёр: @m.Actor.Name</span>
+                                }
+                            </p>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 d-flex gap-2">
+                            <a class="btn btn-sm btn-outline-secondary" asp-page="Details" asp-route-id="@m.Id">Подробнее</a>
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <a class="btn btn-sm btn-outline-primary" asp-page="Edit" asp-route-id="@m.Id">Изменить</a>
+                                <a class="btn btn-sm btn-outline-danger" asp-page="Delete" asp-route-id="@m.Id">Удалить</a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

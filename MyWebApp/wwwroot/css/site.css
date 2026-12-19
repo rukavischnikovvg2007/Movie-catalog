@@ -29,3 +29,73 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+:root {
+    --bg: #121417;
+    --surface: #1b1f24;
+    --surface-2: #232830;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --accent: #e0a458;
+    --accent-hover: #c98f45;
+    --border: #2c323a;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+
+.navbar {
+    background-color: var(--surface) !important;
+    border-bottom: 1px solid var(--border);
+}
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: var(--text) !important;
+}
+.navbar .nav-link:hover { color: var(--accent) !important; }
+
+.card,
+.alert-light,
+.form-control,
+.form-select {
+    background-color: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+.form-control::placeholder { color: var(--muted); }
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #1a1a1a;
+}
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #1a1a1a;
+}
+
+.btn-outline-secondary { color: var(--text); border-color: var(--border); }
+.btn-outline-secondary:hover { background: var(--surface-2); color: var(--text); }
+
+.btn-outline-primary { color: var(--accent); border-color: var(--accent); }
+.btn-outline-danger { color: #e06c6c; border-color: #e06c6c; }
+
+.list-group-item {
+    background-color: transparent;
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.text-muted { color: var(--muted) !important; }
+
+/* Поисковая панель на странице каталога */
+form[method="get"] {
+    background-color: var(--surface-2) !important;
+}

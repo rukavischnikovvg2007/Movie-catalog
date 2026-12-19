@@ -1,0 +1,30 @@
+@page
+@model MyWebApp.Pages.Movies.DetailsModel
+@{
+    ViewData["Title"] = Model.Movie?.Title ?? "Фильм";
+}
+
+<div class="container mt-4">
+    <a class="btn btn-link mb-3" asp-page="Index">← Назад к каталогу</a>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-body p-4">
+            <h1 class="h2 mb-2">@Model.Movie!.Title</h1>
+            <div class="text-muted mb-4">@Model.Movie.Year • ⭐ @Model.Movie.Rating.ToString("0.0")</div>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Жанр</dt>
+                <dd class="col-sm-9">@(Model.Movie.Genre?.Name ?? "—")</dd>
+
+                <dt class="col-sm-3">Режиссёр</dt>
+                <dd class="col-sm-9">@(Model.Movie.Director?.Name ?? "—")</dd>
+
+                <dt class="col-sm-3">Студия</dt>
+                <dd class="col-sm-9">@(Model.Movie.Studio?.Name ?? "—")</dd>
+
+                <dt class="col-sm-3">Актёр</dt>
+                <dd class="col-sm-9">@(Model.Movie.Actor?.Name ?? "—")</dd>
+            </dl>
+        </div>
+    </div>
+</div>
