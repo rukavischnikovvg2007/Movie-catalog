@@ -39,6 +39,17 @@ jobs:
       - name: Build
         run: dotnet build MyWebApp.Tests/MyWebApp.Tests.csproj --no-restore --configuration Release
 
+      - name: Install dotnet-ef
+        run: dotnet tool install --global dotnet-ef
+
+      - name: Add dotnet-ef to PATH
+        run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
+
+      - name: Apply migrations
+        run: dotnet ef database update --project MyWebApp/MyWebApp.csproj --startup-project MyWebApp/MyWebApp.csproj
+        env:
+          ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=mywebapp_test;Username=postgres;Password=postgres"
+
       - name: Test
         run: dotnet test MyWebApp.Tests/MyWebApp.Tests.csproj --no-build --configuration Release
         env:
