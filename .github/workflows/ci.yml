@@ -40,7 +40,7 @@ jobs:
         run: dotnet build MyWebApp.Tests/MyWebApp.Tests.csproj --no-restore --configuration Release
 
       - name: Install dotnet-ef
-        run: dotnet tool install --global dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 9.0.11
 
       - name: Add dotnet-ef to PATH
         run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
